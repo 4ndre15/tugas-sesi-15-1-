@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kalkulator Determinan</title>
+</head>
+<body>
+    <h2>Kalkulator Determinan</h2>
+    <p>Rumus: Determinan = B x B - 4 x A x C</p>
+    
+    <form>
+        Nilai A: <input type="number" id="nilaiA" value="0"><br><br>
+        Nilai B: <input type="number" id="nilaiB" value="0"><br><br>
+        Nilai C: <input type="number" id="nilaiC" value="0"><br><br>
+        <button type="button" onclick="hitungDeterminan()">Hitung Determinan</button>
+    </form>
+    
+    <h3 id="hasil"></h3>
+    <p id="keterangan"></p>
+    
+    <script>
+        function hitungDeterminan() {
+            var A = parseFloat(document.getElementById('nilaiA').value);
+            var B = parseFloat(document.getElementById('nilaiB').value);
+            var C = parseFloat(document.getElementById('nilaiC').value);
+            
+            var determinan = (B * B) - (4 * A * C);
+            
+            document.getElementById('hasil').innerHTML = "Hasil Determinan = " + determinan;
+            
+            var ket = "";
+            if (determinan > 0) {
+                ket = "Determinan lebih dari nol, maka di ATAS GARIS KURVA";
+            } else if (determinan == 0) {
+                ket = "Determinan sama dengan nol, maka BERADA DI GARIS KURVA";
+            } else {
+                ket = "Determinan kurang dari nol, maka berada di BAWAH GARIS KURVA";
+            }
+            
+            document.getElementById('keterangan').innerHTML = ket;
+        }
+    </script>
+</body>
+</html>
